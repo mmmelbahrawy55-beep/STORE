@@ -1,0 +1,66 @@
+StockFlow 2.2 | CF216 | Group 12
+
+Linux x86-64 | Native application, interface handlers and offline HTML. See tests/README.md to reproduce.
+
+Core C++
+PASS 363 core assertions
+
+Native HTTP, console and presentation sessions
+PASS blank live store and stocked presentation inventory
+PASS no prefilled customers, orders, receipts or reservations
+PASS page and all local assets served
+PASS data files unavailable as web assets
+PASS foreign form rejected
+PASS add two Arabic products
+PASS duplicate ID rejected
+PASS invalid last line leaves cart and stock unchanged
+PASS confirm two-item order
+PASS place second order
+PASS later order cannot jump queue
+PASS reserved product cannot be deleted
+PASS edit with quotes
+PASS stale write rejected
+PASS cancel releases only this order
+PASS reservation after cancellation
+PASS snapshot price and name survive edit
+PASS second writer blocked
+PASS restart restores store including pending reservations and history
+PASS fulfill oldest confirmed order
+PASS physical inventory reduced once
+PASS actual receipt EGP 850
+PASS restock available inventory
+PASS manual ascending price sort
+PASS search by product ID
+PASS low quantity filter
+PASS delete after fulfillment preserves receipt
+PASS live operations isolated from demo
+PASS console shows linked nodes, BST and genuinely empty queue
+PASS each presentation gets its own saved session
+PASS a rehearsal order never appears in the next presentation
+PASS a previous presentation can be reopened by its folder
+
+Native and standalone interface scenarios (Node)
+PASS native starts on seven products with no orders or receipts
+PASS native empty order and receipt screens
+PASS native search, price ordering and low-stock filter
+PASS native add, edit, restock and remove through the forms
+PASS native too many units leave the order form open and stock unchanged
+PASS native first user order reserves two chargers and opens orders
+PASS native second order waits and cannot be delivered before the first
+PASS native delivery updates on-hand units and produces a receipt
+PASS native cancelling the other order releases its cable
+PASS native switching stocks retains their separate records
+PASS native refresh restores completed transactions
+11 native interface scenarios passed
+PASS preview starts on seven products with no orders or receipts
+PASS preview empty order and receipt screens
+PASS preview search, price ordering and low-stock filter
+PASS preview add, edit, restock and remove through the forms
+PASS preview too many units leave the order form open and stock unchanged
+PASS preview first user order reserves two chargers and opens orders
+PASS preview second order waits and cannot be delivered before the first
+PASS preview delivery updates on-hand units and produces a receipt
+PASS preview cancelling the other order releases its cable
+PASS preview switching stocks retains their separate records
+PASS preview refresh restores completed transactions
+11 preview interface scenarios passed

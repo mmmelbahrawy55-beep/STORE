@@ -1,0 +1,302 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>StockFlow — CF216 المجموعة 12</title>
+<style>
+  @font-face { font-family: StockFlow; src: url('../web/assets/arabic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1f1d24; --muted: #6b6873; --paper: #fbfaf8;
+    --accent: #5d5387; --accent-soft: #efeaf8; --accent-line: #d9d0ec;
+    --green: #3f6b53; --green-soft: #edf5f0;
+    --line: #e7e4ea;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 600 18px/1.7 StockFlow, Tahoma, Arial, sans-serif; color: var(--ink); background: var(--paper); letter-spacing: 0; }
+  .slide {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: var(--paper); page-break-after: always; break-after: page;
+    padding: 62px 84px 74px; display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  /* preview helper: open #s3 to view a single slide */
+  body:has(.slide:target) .slide:not(:target) { display: none; }
+  body:has(.slide:target) .slide:target { page-break-after: auto; }
+
+  /* ---------- shared chrome ---------- */
+  .brandbar { position: absolute; top: 44px; inset-inline-start: 84px; display: flex; align-items: center; gap: 12px; direction: ltr; }
+  .brandbar img.logo { width: 34px; height: 34px; }
+  .brandbar .name { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+  .brandbar .name small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+  .brandbar img.uni { height: 34px; margin-inline-start: 26px; opacity: .92; }
+  .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; color: var(--accent); }
+  .kicker::before { content: ""; width: 30px; height: 3px; border-radius: 3px; background: var(--accent); }
+  h1 { font-size: 54px; line-height: 1.35; font-weight: 850; margin-top: 14px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 22px; color: var(--muted); max-width: 950px; margin-top: 14px; font-weight: 600; }
+  .lead b { color: var(--ink); font-weight: 800; }
+  .pagenum { position: absolute; bottom: 34px; inset-inline-end: 84px; font-size: 13px; font-weight: 700; color: var(--muted); direction: ltr; }
+  .footrule { position: absolute; bottom: 0; inset-inline-start: 0; width: 100%; height: 7px; background: linear-gradient(270deg, var(--accent), #8f81c4 55%, var(--accent-line)); }
+  .content { flex: 1; display: flex; min-height: 0; }
+
+  /* ---------- slide 1: title ---------- */
+  .title-slide { justify-content: center; padding-bottom: 60px; }
+  .title-slide .blob {
+    position: absolute; width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #efeaf8, #f6f3fb 60%, transparent 72%);
+    inset-inline-start: -180px; top: -160px; z-index: 0;
+  }
+  .title-slide .blob2 {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, #e9f2ec, #f4f9f5 60%, transparent 74%);
+    inset-inline-end: -120px; bottom: -140px; z-index: 0;
+  }
+  .title-slide .inner { position: relative; z-index: 1; }
+  .course-tag { display: inline-flex; gap: 10px; align-items: center; background: white; border: 1px solid var(--accent-line); color: var(--accent); border-radius: 999px; padding: 9px 22px; font-size: 16px; font-weight: 800; box-shadow: 0 2px 10px rgba(93, 83, 135, .08); }
+  .title-slide h1 { font-size: 88px; margin-top: 26px; direction: ltr; text-align: start; }
+  .title-slide h1 .ar { color: var(--accent); }
+  .subtitle { font-size: 28px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+  .subtitle span { color: var(--muted); font-weight: 600; }
+  .team { display: flex; gap: 18px; margin-top: 42px; }
+  .member { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 16px 26px; min-width: 320px; box-shadow: 0 6px 22px -18px rgba(31, 29, 36, .5); direction: ltr; text-align: left; }
+  .member b { display: block; font-size: 19px; font-weight: 800; }
+  .member span { font-size: 14px; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+  .uni-line { margin-top: 38px; font-size: 16px; color: var(--muted); font-weight: 700; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; gap: 22px; width: 100%; align-content: center; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px 26px; box-shadow: 0 10px 30px -26px rgba(31, 29, 36, .55); position: relative; }
+  .card .idx { position: absolute; top: 24px; inset-inline-end: 26px; font-size: 14px; font-weight: 800; color: var(--accent-line); direction: ltr; }
+  .card h3 { font-size: 24px; font-weight: 850; margin-bottom: 4px; direction: ltr; text-align: start; }
+  .card .role { font-size: 16px; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+  .card p { font-size: 17px; color: var(--muted); line-height: 1.75; font-weight: 600; }
+  .card .file { display: inline-block; margin-top: 16px; font: 700 13px/1.4 Consolas, "Courier New", monospace; color: var(--green); background: var(--green-soft); border: 1px solid #d8e8de; border-radius: 7px; padding: 5px 11px; direction: ltr; }
+
+  /* ---------- slide 2: flow ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; align-content: center; }
+  .step { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 22px; position: relative; box-shadow: 0 10px 30px -26px rgba(31, 29, 36, .55); }
+  .step .n { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: white; font-weight: 800; font-size: 17px; display: grid; place-items: center; margin-bottom: 14px; }
+  .step h4 { font-size: 20px; font-weight: 850; margin-bottom: 6px; }
+  .step p { font-size: 16px; color: var(--muted); line-height: 1.7; font-weight: 600; }
+  .step .big { font-size: 24px; font-weight: 850; color: var(--accent); margin-top: 12px; direction: ltr; text-align: start; }
+  .step .big small { font-size: 15px; color: var(--muted); font-weight: 700; }
+  .note { background: var(--accent-soft); border: 1px solid var(--accent-line); color: #453b6b; border-radius: 12px; padding: 16px 24px; font-size: 19px; font-weight: 700; text-align: center; margin-top: 26px; }
+  .note b { font-weight: 850; }
+
+  /* ---------- slide 4: sort ---------- */
+  .bars { display: grid; gap: 22px; width: 100%; align-content: center; }
+  .bar-row { display: flex; align-items: center; gap: 18px; }
+  .bar-label { width: 300px; font-size: 19px; font-weight: 800; text-align: end; }
+  .bar-label small { display: block; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .bar-track { flex: 1; height: 62px; background: #f1eff4; border-radius: 12px; position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .bar-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-weight: 850; font-size: 20px; color: white; }
+  .fill-a { width: 43%; background: linear-gradient(270deg, #6f62a0, #8f81c4); }
+  .fill-b { width: 81%; background: linear-gradient(270deg, #4f7f63, #6ba383); }
+  .fill-c { width: 100%; background: linear-gradient(270deg, #5d5387, #a99cd8); }
+  .sort-note { background: var(--accent-soft); border: 1px solid var(--accent-line); color: #453b6b; border-radius: 12px; padding: 16px 24px; font-size: 19px; font-weight: 700; text-align: center; margin-top: 34px; }
+  .sort-note b { font-weight: 850; }
+
+  /* ---------- slide 5: demo table ---------- */
+  table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 36px -30px rgba(31, 29, 36, .6); }
+  thead th { background: var(--accent); color: white; font-size: 17px; font-weight: 800; text-align: start; padding: 16px 26px; }
+  tbody td { padding: 16px 26px; font-size: 17px; border-bottom: 1px solid var(--line); vertical-align: middle; font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) td { background: #faf9fb; }
+  td.act { font-weight: 850; width: 40%; }
+  td.res { color: var(--muted); }
+  td.res b { color: var(--ink); font-weight: 850; }
+
+  /* ---------- slide 6: closing ---------- */
+  .arch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; align-content: center; }
+  .arch-box { border-radius: 16px; padding: 24px 26px; border: 1px solid var(--line); background: white; box-shadow: 0 10px 30px -26px rgba(31, 29, 36, .55); }
+  .arch-box.hot { background: linear-gradient(135deg, #5d5387, #7a6cae); border-color: transparent; color: white; }
+  .arch-box h4 { font-size: 21px; font-weight: 850; margin-bottom: 8px; }
+  .arch-box p { font-size: 16px; color: var(--muted); font-weight: 600; line-height: 1.7; }
+  .arch-box.hot p { color: #ece8f7; }
+  .thanks { grid-column: 1 / -1; background: linear-gradient(135deg, #5d5387, #7a6cae); color: white; border-radius: 16px; padding: 26px 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .thanks b { font-size: 30px; font-weight: 850; }
+  .thanks span { font-size: 18px; color: #e7e2f5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ================= الشريحة 1 : العنوان ================= -->
+<section id="s1" class="slide title-slide">
+  <div class="blob"></div><div class="blob2"></div>
+  <div class="brandbar" style="position:absolute; top:44px; inset-inline-start:84px;">
+    <img class="logo" src="../web/assets/brand.png" alt="">
+    <span class="name">StockFlow<small>CF216 · Group 12</small></span>
+    <img class="uni" src="../web/assets/innovation-university.png" alt="Innovation University">
+  </div>
+  <div class="inner">
+    <span class="course-tag">هياكل البيانات · CF216 · المجموعة 12</span>
+    <h1>Stock<span class="ar">Flow</span></h1>
+    <p class="subtitle">نظام إدارة المخزون والطلبات <span>— لمحل إكسسوارات</span></p>
+    <div class="team">
+      <div class="member"><b>Marwan Mohamed Basiony</b><span>25030325</span></div>
+      <div class="member"><b>Abdullah Naiem Ali</b><span>25030248</span></div>
+    </div>
+    <p class="uni-line">جامعة الابتكار · كلية الحاسبات وتكنولوجيا المعلومات</p>
+  </div>
+  <div class="pagenum">1 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+<!-- ================= الشريحة 2 : المشكلة ================= -->
+<section id="s2" class="slide">
+  <div class="brandbar"><img class="logo" src="../web/assets/brand.png" alt=""><span class="name">StockFlow<small>CF216 · Group 12</small></span></div>
+  <span class="kicker">المشكلة</span>
+  <h1>اطلب… احجز… سلّم — <em>بالترتيب</em></h1>
+  <p class="lead">الموظف لازم يعرف إيه المتاح للبيع قبل ما يوعد العميل، والطلب الأول يتسلّم الأول.</p>
+  <div class="content" style="flex-direction:column; justify-content:center;">
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <h4>تسجيل الطلب</h4>
+        <p>اسم العميل والمنتجات والكمية</p>
+        <div class="big">1001</div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h4>حجز المخزون</h4>
+        <p>الكمية تتخصم من المتاح فورًا</p>
+        <div class="big">8 ← 6</div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h4>الطابور</h4>
+        <p>كل طلب في دوره — FIFO</p>
+        <div class="big">الأول أولاً</div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h4>التسليم</h4>
+        <p>خصم نهائي وإيصال للعميل</p>
+        <div class="big">700 جنيه</div>
+      </div>
+    </div>
+    <div class="note">مثال: شاحن <b>350 جنيه × 2 = 700</b> — المخزون 8، محجوز <b>2</b>، ومتاح <b>6</b></div>
+  </div>
+  <div class="pagenum">2 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+<!-- ================= الشريحة 3 : الهياكل ================= -->
+<section id="s3" class="slide">
+  <div class="brandbar"><img class="logo" src="../web/assets/brand.png" alt=""><span class="name">StockFlow<small>CF216 · Group 12</small></span></div>
+  <span class="kicker">تحت الغطاء</span>
+  <h1>3 هياكل من المنهج <em>شغالة فعلاً</em></h1>
+  <p class="lead">كل شاشة في البرنامج وراها هيكل من هياكل البيانات — مكتوب بإيدينا بـC++.</p>
+  <div class="content" style="align-items:center;">
+    <div class="grid g3">
+      <div class="card">
+        <span class="idx">01</span>
+        <h3>Linked List</h3>
+        <div class="role">كتالوج المنتجات</div>
+        <p>كل منتج عقدة، والإضافة في آخر القائمة بـO(1) بس.</p>
+        <span class="file">src/linked_list.cpp</span>
+      </div>
+      <div class="card">
+        <span class="idx">02</span>
+        <h3>BST</h3>
+        <div class="role">البحث بكود المنتج</div>
+        <p>تكتب الكود 104، الشجرة تمشي يمين وشمال لحد ما تلاقيه.</p>
+        <span class="file">src/product_bst.cpp</span>
+      </div>
+      <div class="card">
+        <span class="idx">03</span>
+        <h3>Circular Queue</h3>
+        <div class="role">ترتيب تسليم الطلبات</div>
+        <p>الجديد يدخل من الآخر، والقديم يخرج من الأول — FIFO.</p>
+        <span class="file">src/order_queue.cpp</span>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">3 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+<!-- ================= الشريحة 4 : الفرز ================= -->
+<section id="s4" class="slide">
+  <div class="brandbar"><img class="logo" src="../web/assets/brand.png" alt=""><span class="name">StockFlow<small>CF216 · Group 12</small></span></div>
+  <span class="kicker">الترتيب</span>
+  <h1>ترتيب الأسعار بـ<em>Bubble Sort</em></h1>
+  <p class="lead">اختر «السعر من الأقل للأعلى» والمنتجات بتترتب قدامك لوحدها.</p>
+  <div class="content" style="flex-direction:column; justify-content:center;">
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">كابل USB-C <small>#106 — الأرخص</small></div>
+        <div class="bar-track"><div class="bar-fill fill-a">150 جنيه</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">حامل موبايل <small>#101</small></div>
+        <div class="bar-track"><div class="bar-fill fill-b">285 جنيه</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">شاحن سريع <small>#104 — منتج العرض</small></div>
+        <div class="bar-track"><div class="bar-fill fill-c">350 جنيه</div></div>
+      </div>
+    </div>
+    <div class="sort-note">الأسعار بتتبدّل لحد ما <b>الأرخص يبقى فوق</b> — مثال حي من المنهج على ترتيب القوائم</div>
+  </div>
+  <div class="pagenum">4 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+<!-- ================= الشريحة 5 : العرض الحي ================= -->
+<section id="s5" class="slide">
+  <div class="brandbar"><img class="logo" src="../web/assets/brand.png" alt=""><span class="name">StockFlow<small>CF216 · Group 12</small></span></div>
+  <span class="kicker">العرض الحي · دقيقتين</span>
+  <h1>هنشغّله <em>مع بعض دلوقتي</em></h1>
+  <p class="lead">شغّال من <b>DEMO_WINDOWS.bat</b> — المخزون بيفتح في المتصفح بسبعة منتجات.</p>
+  <div class="content" style="align-items:center;">
+    <table>
+      <thead><tr><th>#</th><th>هبعمل إيه</th><th>هتظهر إيه</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="act">أبحث عن <b>104</b></td><td class="res">الشاحن <b>350 جنيه</b>، 8 متاح — البحث بالـ<b>BST</b>.</td></tr>
+        <tr><td>2</td><td class="act">تفاصيل ← تسجيل طلب <b>قطعتين</b></td><td class="res">طلب <b>#1001</b>، الإجمالي <b>700 جنيه</b>، ومتاح <b>6</b>.</td></tr>
+        <tr><td>3</td><td class="act">طلب تاني على كابل <b>#106</b></td><td class="res">الطلبان في «الطلبات» <b>بالترتيب</b> — زر التسليم عند الأول.</td></tr>
+        <tr><td>4</td><td class="act">أسلّم الطلب الأول</td><td class="res">إيصال <b>700 جنيه</b> في «السجل» — والتاني فاضل محجوز.</td></tr>
+        <tr><td>5</td><td class="act">أرتب «من الأقل للأعلى»</td><td class="res">كابل 106 بيطلع فوق — ده <b>Bubble Sort</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagenum">5 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+<!-- ================= الشريحة 6 : الخاتمة ================= -->
+<section id="s6" class="slide">
+  <div class="brandbar"><img class="logo" src="../web/assets/brand.png" alt=""><span class="name">StockFlow<small>CF216 · Group 12</small></span></div>
+  <span class="kicker">الخاتمة</span>
+  <h1>برنامج واحد، <em>ثلاث طبقات</em></h1>
+  <p class="lead">واجهة عربية على المتصفح، نواة C++11، والبيانات بتتحفظ على القرص.</p>
+  <div class="content" style="align-items:center;">
+    <div class="arch">
+      <div class="arch-box">
+        <h4>الواجهة</h4>
+        <p>HTML وCSS وJavaScript — شاشات المخزون والطلبات والسجل بالعربي.</p>
+      </div>
+      <div class="arch-box hot">
+        <h4>نواة C++11</h4>
+        <p>Linked List وBST وQueue وBubble Sort — مواد المنهج كلها.</p>
+      </div>
+      <div class="arch-box">
+        <h4>الحفظ على القرص</h4>
+        <p>الطلبات والإيصالات بتفضل موجودة بعد ما تقفل البرنامج.</p>
+      </div>
+      <div class="thanks">
+        <b>شكرًا — أي أسئلة؟</b>
+        <span>ماروان وعبدالله · المجموعة 12</span>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">6 / 6</div>
+  <div class="footrule"></div>
+</section>
+
+</body>
+</html>

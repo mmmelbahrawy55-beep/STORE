@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>StockFlow | إدارة المخزون</title>
+  <link rel="icon" href="assets/brand.png">
+  <link rel="preload" href="assets/arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/transport.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/forms.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+<a id="skipLink" class="skip" href="#main">انتقل للمحتوى</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="identity" href="#products" aria-label="StockFlow، إدارة المخزون">
+      <img src="assets/brand.png" alt="" width="38" height="38">
+      <span class="brand-name" lang="en" dir="ltr">StockFlow<small>إدارة المخزون</small></span>
+    </a>
+    <nav id="nav" aria-label="التنقل الرئيسي"></nav>
+    <img class="university" src="assets/innovation-university.png" alt="Innovation University" width="132" height="35">
+  </div>
+</header>
+<noscript><p>فعّل JavaScript علشان تقدر تفتح المنتجات والطلبات.</p></noscript>
+<main id="main" tabindex="-1">
+  <header class="page-head">
+    <div class="heading">
+      <div class="context">
+        <label class="shop-select">
+          <span class="ic ic-store" aria-hidden="true"></span>
+          <select id="shop" aria-label="اختيار المتجر">
+            <option value="demo">مخزون العرض</option>
+            <option value="real">مخزوني</option>
+          </select>
+          <span class="ic ic-chev" aria-hidden="true"></span>
+        </label>
+        <span class="context-rule" aria-hidden="true"></span>
+        <time id="today"></time>
+      </div>
+      <h1 id="pageTitle">مخزون المنتجات</h1>
+    </div>
+    <div class="head-actions" id="headActions"></div>
+  </header>
+  <div id="view" aria-live="polite" aria-atomic="false"><div class="empty">جارٍ فتح المتجر…</div></div>
+</main>
+<footer class="site-footer"><span>كلية الحاسبات وتكنولوجيا المعلومات</span><span class="course" lang="en" dir="ltr">CF216 <i></i> Group 12</span></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="dialogClose" type="button" class="icon-btn" aria-label="إغلاق"><span class="ic ic-close" aria-hidden="true"></span></button></div>
+  <div id="dialogBody"></div>
+  <div id="formError" role="alert" hidden></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="printArea"></div>
+</body>
+</html>
